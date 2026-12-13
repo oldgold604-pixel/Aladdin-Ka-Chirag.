@@ -6,11 +6,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-
-// Public folder ko frontend ke liye serve karna (Root se public folder ka path)
 app.use(express.static(path.join(__dirname, '../../public')));
 
-// Automated API route jo python-engine ko call karega
 app.get('/api/run-engine', (req, res) => {
     const pythonScriptPath = path.join(__dirname, '../../python-engine/engine.py');
     const pythonProcess = spawn('python', [pythonScriptPath]);
@@ -40,5 +37,5 @@ app.get('/api/run-engine', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`🧞‍♂️ Pro Server is running on port ${PORT}`);
+    console.log(`🧞‍♂️ Aladdin Automated Math Engine running on port ${PORT}`);
 });
