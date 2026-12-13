@@ -1,1 +1,5 @@
-
+{
+  "name": "python-engine-env",
+  "version": "1.0.0",
+  "description": "Python helper folder"
+}
