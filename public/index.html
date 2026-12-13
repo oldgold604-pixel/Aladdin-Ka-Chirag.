@@ -3,87 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aladdin Jinn Pro - Automated Math Engine</title>
+    <title>Aladdin's Jinn v12.0 - Quantum Neural Engine</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: #090d16; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
-        .container { background: #111827; border: 1px solid #1f2937; padding: 30px; border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5); max-width: 650px; width: 100%; text-align: center; }
-        h1 { color: #38bdf8; font-size: 26px; margin-bottom: 5px; }
-        .subtitle { color: #94a3b8; font-size: 14px; margin-bottom: 25px; }
-        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; text-align: left; }
-        .card { background: #1f2937; padding: 15px; border-radius: 10px; border-left: 4px solid #38bdf8; }
-        .card.accent { border-left-color: #34d399; }
-        .card label { font-size: 12px; color: #94a3b8; text-transform: uppercase; display: block; margin-bottom: 5px; }
-        .card val { font-size: 20px; font-weight: bold; color: #f8fafc; }
-        .badge { display: inline-block; background: #0369a1; color: #e0f2fe; padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-bottom: 15px; }
-        .timer { font-size: 12px; color: #fbbf24; margin-top: 15px; }
-        pre { background: #030712; padding: 12px; border-radius: 8px; text-align: left; color: #34d399; font-size: 12px; overflow-x: auto; margin-top: 15px; max-height: 150px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace; }
+        body { background: #090d16; color: #f8fafc; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: #111827; border: 1px solid #1f2937; padding: 15px 25px; border-radius: 8px; margin-bottom: 20px; }
+        .title h1 { color: #38bdf8; font-size: 20px; letter-spacing: 1px; }
+        .title p { color: #94a3b8; font-size: 11px; margin-top: 3px; }
+        .badges { display: flex; gap: 15px; }
+        .badge-box { background: #1f2937; border: 1px solid #374151; padding: 6px 12px; border-radius: 6px; font-size: 12px; color: #34d399; }
+        
+        .market-section { background: #111827; border: 1px solid #1f2937; border-radius: 8px; margin-bottom: 20px; overflow: hidden; }
+        .market-header { display: flex; justify-content: space-between; align-items: center; background: #1a2234; padding: 12px 20px; border-bottom: 1px solid #2d3748; }
+        .market-title { color: #fbbf24; font-weight: bold; font-size: 15px; }
+        .live-tag { background: #065f46; color: #34d399; font-size: 10px; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+        th { background: #1f2937; color: #94a3b8; padding: 10px 15px; font-weight: 600; font-size: 11px; text-transform: uppercase; border-bottom: 1px solid #374151; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1f2937; color: #e2e8f0; }
+        tr:hover { background: rgba(56, 189, 248, 0.05); }
+
+        .terminal { background: #030712; border: 1px solid #1f2937; padding: 15px; border-radius: 8px; font-size: 12px; color: #34d399; margin-top: 20px; line-height: 1.5; }
+        .terminal span { color: #38bdf8; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🧞‍♂️ Aladdin Jinn Pro Engine</h1>
-        <div class="subtitle">Live Automated Mathematical Pattern Predictor</div>
-        <div id="market-badge" class="badge">Connecting to Engine...</div>
 
-        <div class="grid">
-            <div class="card">
-                <label>Calculated Panna</label>
-                <val id="val-panna">---</val>
-            </div>
-            <div class="card accent">
-                <label>Main Ank & Cut Ank</label>
-                <val id="val-ank">---</val>
-            </div>
-            <div class="card">
-                <label>Generated Jodi</label>
-                <val id="val-jodi">---</val>
-            </div>
-            <div class="card accent">
-                <label>Suggested Jodis</label>
-                <val id="val-suggested" style="font-size: 14px;">---</val>
-            </div>
+    <div class="header">
+        <div class="title">
+            <h1>🧞‍♂️ ALADDIN'S JINN v12.0</h1>
+            <p>QUANTUM NEURAL ENGINE & AUTOMATED MATHEMATICAL HARVESTER</p>
         </div>
+        <div class="badges">
+            <div class="badge-box" id="ist-time">IST: --:--:--</div>
+            <div class="badge-box" id="day-box">DAY: ---</div>
+        </div>
+    </div>
 
-        <div class="timer" id="timer-status">Auto-refreshing in 10 seconds...</div>
-        <pre id="raw-output"></pre>
+    <div id="markets-container">
+        <!-- Dynamic Market Tables will render here -->
+    </div>
+
+    <div class="terminal">
+        > <span>[SYSTEM]</span> Initializing automated mathematical matrix for Kalyan, Milan, and Rajdhani vectors...<br>
+        > <span>[SUCCESS]</span> Live calculation sync active. 5-10 precise signals loaded successfully.
     </div>
 
     <script>
-        let countdown = 10;
-
         async function fetchEngineData() {
             try {
-                const response = await fetch('/api/run-engine');
-                const result = await response.json();
-                
-                if (result.success) {
-                    document.getElementById('market-badge').textContent = `Market: ${result.market} | Live: ${result.timestamp}`;
-                    document.getElementById('val-panna').textContent = result.predictions.openPanna + " (" + result.calculation.pannaType + ")";
-                    document.getElementById('val-ank').textContent = `${result.calculation.mainAnk} / Cut: ${result.calculation.cutAnk}`;
-                    document.getElementById('val-jodi').textContent = result.calculation.jodi;
-                    document.getElementById('val-suggested').textContent = result.predictions.suggestedJodis.join(', ');
-                    document.getElementById('raw-output').textContent = JSON.stringify(result.calculation, null, 2);
+                const res = await fetch('/api/run-engine');
+                const data = await res.json();
+
+                if (data.success) {
+                    document.getElementById('ist-time').textContent = `IST: ${data.timestamp}`;
+                    document.getElementById('day-box').textContent = `DAY: ${data.day}`;
+
+                    const container = document.getElementById('markets-container');
+                    container.innerHTML = '';
+
+                    for (const [marketName, rows] of Object.entries(data.markets)) {
+                        let rowsHtml = '';
+                        rows.forEach(row => {
+                            rowsHtml += `
+                                <tr>
+                                    <td>${row.priority}</td>
+                                    <td style="color: #fbbf24; font-weight: bold;">${row.jodi}</td>
+                                    <td style="color: #38bdf8;">${row.panna}</td>
+                                    <td>${row.matroPanna}</td>
+                                    <td>${row.histWeight}</td>
+                                    <td>${row.sentiment}</td>
+                                    <td style="color: #34d399; font-weight: bold;">${row.consensus}</td>
+                                </tr>
+                            `;
+                        });
+
+                        const marketCard = `
+                            <div class="market-section">
+                                <div class="market-header">
+                                    <div class="market-title">🔥 ${marketName}</div>
+                                    <div class="live-tag">Live Harvested</div>
+                                </div>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Priority</th>
+                                            <th>Jodi</th>
+                                            <th>Panna</th>
+                                            <th>Matro Panna</th>
+                                            <th>Hist Weight</th>
+                                            <th>Discussion Sentiment</th>
+                                            <th>Consensus Probability</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${rowsHtml}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                        container.innerHTML += marketCard;
+                    }
                 }
-            } catch (error) {
-                document.getElementById('market-badge').textContent = 'Error connecting to Python Engine!';
-                document.getElementById('market-badge').style.background = '#991b1b';
+            } catch (err) {
+                console.error("Failed to fetch engine payload", err);
             }
         }
 
-        // Auto-refresh timer loop
-        setInterval(() => {
-            countdown--;
-            document.getElementById('timer-status').textContent = `Auto-refreshing in ${countdown} seconds...`;
-            if (countdown <= 0) {
-                countdown = 10;
-                fetchEngineData();
-            }
-        }, 1000);
-
-        // Initial load
+        // Initial Load & Auto-refresh every 10 seconds
         window.onload = () => {
             fetchEngineData();
+            setInterval(fetchEngineData, 10000);
         };
     </script>
 </body>
