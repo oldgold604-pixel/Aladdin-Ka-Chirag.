@@ -37,5 +37,5 @@ app.get('/api/run-engine', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`🧞‍♂️ Aladdin Automated Math Engine running on port ${PORT}`);
+    console.log(`🧞‍♂️ Aladdin Cyberpunk Math Engine running on port ${PORT}`);
 });
