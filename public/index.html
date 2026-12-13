@@ -1,1 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aladdin Jinn Pro Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #f8fafc; text-align: center; padding: 50px; }
+        .card { background: #1e293b; padding: 30px; border-radius: 12px; display: inline-block; box-shadow: 0 10px 25px rgba(0,0,0,0.3); max-width: 600px; width: 100%; }
+        h1 { color: #38bdf8; }
+        pre { background: #0f172a; padding: 15px; border-radius: 8px; text-align: left; color: #34d399; overflow-x: auto; }
+        .loading { color: #fbbf24; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🧞‍♂️ Aladdin Jinn Engine</h1>
+        <p>Automated Pro Dashboard</p>
+        <div id="status" class="loading">Jinn is processing your request automatically...</div>
+        <pre id="output" style="display:none;"></pre>
+    </div>
 
+    <script>
+        async function fetchEngineData() {
+            try {
+                const response = await fetch('/api/run-engine');
+                const result = await response.json();
+                document.getElementById('status').style.display = 'none';
+                const outputPre = document.getElementById('output');
+                outputPre.style.display = 'block';
+                outputPre.textContent = JSON.stringify(result, null, 4);
+            } catch (error) {
+                document.getElementById('status').textContent = 'Error connecting to Aladdin engine!';
+                document.getElementById('status').style.color = '#f87171';
+            }
+        }
+        window.onload = fetchEngineData;
+    </script>
+</body>
+</html>
