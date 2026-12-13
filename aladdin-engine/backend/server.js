@@ -11,6 +11,18 @@ const PORT = process.env.PORT || 5000;
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
+// Welcome Route for Root URL
+app.get('/', (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: '🧞‍♂️ Aladdin Jinn Advanced Engine API is up and running!',
+        endpoints: {
+            health: '/api/health',
+            decodePanna: 'POST /api/aladdin/decode',
+            runEngine: 'GET /api/aladdin/run-engine'
+        }
+    });
+});
 
 // Helper function for Panna Math Decoding inside Node.js
 function decodePanna(pannaString) {
