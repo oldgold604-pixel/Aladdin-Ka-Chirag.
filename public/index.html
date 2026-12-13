@@ -3,38 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aladdin Jinn Pro Dashboard</title>
+    <title>Aladdin Jinn Pro - Automated Math Engine</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #f8fafc; text-align: center; padding: 50px; }
-        .card { background: #1e293b; padding: 30px; border-radius: 12px; display: inline-block; box-shadow: 0 10px 25px rgba(0,0,0,0.3); max-width: 600px; width: 100%; }
-        h1 { color: #38bdf8; }
-        pre { background: #0f172a; padding: 15px; border-radius: 8px; text-align: left; color: #34d399; overflow-x: auto; }
-        .loading { color: #fbbf24; font-weight: bold; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #090d16; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .container { background: #111827; border: 1px solid #1f2937; padding: 30px; border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5); max-width: 650px; width: 100%; text-align: center; }
+        h1 { color: #38bdf8; font-size: 26px; margin-bottom: 5px; }
+        .subtitle { color: #94a3b8; font-size: 14px; margin-bottom: 25px; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; text-align: left; }
+        .card { background: #1f2937; padding: 15px; border-radius: 10px; border-left: 4px solid #38bdf8; }
+        .card.accent { border-left-color: #34d399; }
+        .card label { font-size: 12px; color: #94a3b8; text-transform: uppercase; display: block; margin-bottom: 5px; }
+        .card val { font-size: 20px; font-weight: bold; color: #f8fafc; }
+        .badge { display: inline-block; background: #0369a1; color: #e0f2fe; padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-bottom: 15px; }
+        .timer { font-size: 12px; color: #fbbf24; margin-top: 15px; }
+        pre { background: #030712; padding: 12px; border-radius: 8px; text-align: left; color: #34d399; font-size: 12px; overflow-x: auto; margin-top: 15px; max-height: 150px; }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>🧞‍♂️ Aladdin Jinn Engine</h1>
-        <p>Automated Pro Dashboard</p>
-        <div id="status" class="loading">Jinn is processing your request automatically...</div>
-        <pre id="output" style="display:none;"></pre>
+    <div class="container">
+        <h1>🧞‍♂️ Aladdin Jinn Pro Engine</h1>
+        <div class="subtitle">Live Automated Mathematical Pattern Predictor</div>
+        <div id="market-badge" class="badge">Connecting to Engine...</div>
+
+        <div class="grid">
+            <div class="card">
+                <label>Calculated Panna</label>
+                <val id="val-panna">---</val>
+            </div>
+            <div class="card accent">
+                <label>Main Ank & Cut Ank</label>
+                <val id="val-ank">---</val>
+            </div>
+            <div class="card">
+                <label>Generated Jodi</label>
+                <val id="val-jodi">---</val>
+            </div>
+            <div class="card accent">
+                <label>Suggested Jodis</label>
+                <val id="val-suggested" style="font-size: 14px;">---</val>
+            </div>
+        </div>
+
+        <div class="timer" id="timer-status">Auto-refreshing in 10 seconds...</div>
+        <pre id="raw-output"></pre>
     </div>
 
     <script>
+        let countdown = 10;
+
         async function fetchEngineData() {
             try {
                 const response = await fetch('/api/run-engine');
                 const result = await response.json();
-                document.getElementById('status').style.display = 'none';
-                const outputPre = document.getElementById('output');
-                outputPre.style.display = 'block';
-                outputPre.textContent = JSON.stringify(result, null, 4);
+                
+                if (result.success) {
+                    document.getElementById('market-badge').textContent = `Market: ${result.market} | Live: ${result.timestamp}`;
+                    document.getElementById('val-panna').textContent = result.predictions.openPanna + " (" + result.calculation.pannaType + ")";
+                    document.getElementById('val-ank').textContent = `${result.calculation.mainAnk} / Cut: ${result.calculation.cutAnk}`;
+                    document.getElementById('val-jodi').textContent = result.calculation.jodi;
+                    document.getElementById('val-suggested').textContent = result.predictions.suggestedJodis.join(', ');
+                    document.getElementById('raw-output').textContent = JSON.stringify(result.calculation, null, 2);
+                }
             } catch (error) {
-                document.getElementById('status').textContent = 'Error connecting to Aladdin engine!';
-                document.getElementById('status').style.color = '#f87171';
+                document.getElementById('market-badge').textContent = 'Error connecting to Python Engine!';
+                document.getElementById('market-badge').style.background = '#991b1b';
             }
         }
-        window.onload = fetchEngineData;
+
+        // Auto-refresh timer loop
+        setInterval(() => {
+            countdown--;
+            document.getElementById('timer-status').textContent = `Auto-refreshing in ${countdown} seconds...`;
+            if (countdown <= 0) {
+                countdown = 10;
+                fetchEngineData();
+            }
+        }, 1000);
+
+        // Initial load
+        window.onload = () => {
+            fetchEngineData();
+        };
     </script>
 </body>
 </html>
